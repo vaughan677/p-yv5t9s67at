@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>頁面</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f9f3ec;color:#4a372c;font:17px/1.7 system-ui,"PingFang TC","Noto Sans TC",sans-serif}main{padding:28px;max-width:26em;text-align:center}button{font:inherit;min-height:48px;padding:0 22px;border:0;border-radius:8px;background:#4a372c;color:#fff;margin-top:14px}</style>
+</head><body><main><p id="m">載入中…</p><button id="r" hidden>再試一次</button></main>
+<script>
+(async()=>{const m=document.getElementById('m'),r=document.getElementById('r');r.onclick=()=>location.reload();addEventListener('hashchange',()=>location.reload());
+const say=(t,b)=>{m.textContent=t;r.hidden=!b},k=location.hash.slice(1).replace(/[^A-Za-z0-9]/g,'');
+if(!k)return say('連結不完整。請複製整段網址，或請對方重新傳一次。');
+if(!window.crypto||!crypto.subtle)return say('這個瀏覽器太舊，請改用 Chrome 或 Safari 開啟。');
+let b;try{const p=await fetch('d.bin?t='+Date.now(),{cache:'no-store'});if(p.status==404)return say('這個連結已經停用。');if(!p.ok)throw 0;b=new Uint8Array(await p.arrayBuffer())}catch(e){return say('連不上，請檢查網路後再試一次。',1)}
+let h;try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),c=await crypto.subtle.importKey('raw',d,'AES-GCM',false,['decrypt']);h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},c,b.slice(12)))}catch(e){return say('這個連結已經失效，請向傳給你的人要新的網址。')}
+document.open();document.write(h);document.close()})();
+</script></body></html>
